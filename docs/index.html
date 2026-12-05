@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Benang Merah: prototype</title>
+<style>
+  :root { --ink:#1d2939; --muted:#667085; --line:#e4e7ec; --red:#b42318; --soft:#fef3f2; --bg:#fcfcfd;
+          --id:#175cd3; --jv:#7a5af8; --su:#0e9384; --min:#c4320a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:1080px; margin:0 auto; padding:40px 24px 64px; }
+  h1 { font-size:34px; line-height:1.15; margin:0 0 8px; letter-spacing:-.01em; }
+  h2 { font-size:21px; margin:44px 0 6px; }
+  p.lead { font-size:17px; color:#344054; max-width:760px; margin:0 0 14px; }
+  .eyebrow { color:var(--red); font-weight:700; font-size:13px; letter-spacing:.06em; text-transform:uppercase; margin-bottom:10px; }
+  .notice { display:inline-block; background:var(--soft); color:var(--red); border:1px solid #fecdca; border-radius:99px; padding:4px 12px; font-size:13px; font-weight:600; }
+  .muted { color:var(--muted); }
+  .thread { height:3px; background:linear-gradient(90deg,var(--red),#f97066 40%,transparent); border-radius:2px; margin:26px 0 8px; }
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:14px; }
+  .step { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .step b { display:block; margin-bottom:4px; }
+  .step .n { display:inline-flex; width:24px; height:24px; border-radius:50%; background:var(--red); color:#fff; font-size:13px; font-weight:700; align-items:center; justify-content:center; margin-bottom:8px; }
+  .groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:14px; margin-top:14px; }
+  .group { background:#fff; border:1px solid var(--line); border-radius:14px; padding:14px 16px; }
+  .group input { width:100%; font:inherit; font-weight:700; border:1px dashed #d0d5dd; border-radius:8px; padding:6px 9px; margin:6px 0 8px; color:var(--ink); }
+  .group input:focus { outline:2px solid #fda29b; border-color:transparent; }
+  .meta { font-size:13px; color:var(--muted); }
+  .words { font-size:13px; color:#475467; margin-bottom:6px; }
+  .prop { display:block; width:100%; text-align:left; background:none; border:0; border-top:1px solid #f2f4f7; padding:7px 0; font:inherit; color:inherit; cursor:pointer; }
+  .prop:hover .t { text-decoration:underline; }
+  .chip { display:inline-block; font-size:11px; font-weight:700; color:#fff; border-radius:99px; padding:1px 8px; margin-right:6px; vertical-align:1px; }
+  .chip.id{background:var(--id)} .chip.jv{background:var(--jv)} .chip.su{background:var(--su)} .chip.min{background:var(--min)}
+  .wrong { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:var(--red); background:var(--soft); border-radius:6px; padding:0 6px; }
+  .moved { display:inline-block; margin-left:6px; font-size:11px; font-weight:700; color:#027a48; background:#ecfdf3; border-radius:6px; padding:0 6px; }
+  table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:12px; }
+  th, td { text-align:left; padding:9px 12px; border-bottom:1px solid #f2f4f7; font-size:14px; }
+  th { background:#f9fafb; font-weight:600; color:#475467; }
+  tr.best td { background:#fffbfa; }
+  .bar { height:8px; background:#f2f4f7; border-radius:4px; width:110px; display:inline-block; vertical-align:middle; margin-right:8px; overflow:hidden; }
+  .bar i { display:block; height:100%; background:var(--red); }
+  dialog { border:0; border-radius:16px; padding:0; max-width:620px; width:calc(100% - 32px); box-shadow:0 20px 60px rgba(16,24,40,.25); }
+  dialog::backdrop { background:rgba(16,24,40,.45); }
+  .dlg { padding:22px 24px; }
+  .dlg h3 { margin:6px 0 8px; font-size:20px; }
+  .dlg .text { font-size:16px; background:#f9fafb; border-radius:10px; padding:12px 14px; }
+  .dlg ul { padding-left:18px; }
+  .dlg select, .dlg button { font:inherit; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:14px; }
+  .btn { background:var(--ink); color:#fff; border:0; border-radius:8px; padding:7px 14px; cursor:pointer; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid #d0d5dd; }
+  .shot { width:100%; border:1px solid var(--line); border-radius:12px; margin-top:12px; background:#fff; }
+  footer { margin-top:48px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width:720px) { .steps { grid-template-columns:1fr 1fr; } h1 { font-size:27px; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Prototype · open source</div>
+  <h1>Benang Merah: the common thread across local-language proposals</h1>
+  <p class="lead">Young Indonesians write policy proposals in Javanese, Sundanese, Minangkabau and many other languages. This prototype groups proposals by what they ask for, across languages, so readers can find the same idea written in a language they don't speak. It does not translate them or rank them.</p>
+  <span class="notice">Dummy data for visualization: sample proposals written for testing, not real submissions.</span>
+
+  <div class="thread"></div>
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><b>Read</b><span class="muted">A small open model turns each proposal into numbers that capture its meaning, in any of the four languages. It runs on a normal CPU.</span></div>
+    <div class="step"><span class="n">2</span><b>Group</b><span class="muted">Proposals that ask for similar things are grouped. The number of groups is picked from the data, not set by hand.</span></div>
+    <div class="step"><span class="n">3</span><b>People name</b><span class="muted">The model doesn't name the groups. Staff and writers do. Try typing a name below.</span></div>
+    <div class="step"><span class="n">4</span><b>Writers correct</b><span class="muted">If a writer says "not what I meant", the proposal moves, and the mistake is logged per language.</span></div>
+  </div>
+
+  <h2>Groups found</h2>
+  <p class="muted" id="groups-meta"></p>
+  <div class="groups" id="groups"></div>
+
+  <h2>Testing each model, language by language</h2>
+  <p class="muted" id="eval-meta"></p>
+  <table id="eval"></table>
+  <p class="muted" style="font-size:13px;margin-top:8px">"Right group": the proposal's group is mostly about its topic. "Match in another language": its closest proposal in a different language is about the same topic. These sample proposals are short and close in wording, so real proposals will be harder. A test set checked by native speakers is the next step.</p>
+
+  <h2>Inside MediaWiki</h2>
+  <p class="muted">The same results appear on each proposal page through a MediaWiki extension, running here on a local test wiki. Nothing is sent to an outside service.</p>
+  <img class="shot" src="mediawiki.png" alt="A proposal page on a local MediaWiki with a box listing similar proposals in other languages">
+
+  <footer>Benang Merah prototype by Bernanda Nautval Raihan. Code: GPL-2.0-or-later. Grouping model: <span id="model"></span>.</footer>
+</main>
+
+<dialog id="dlg"><div class="dlg" id="dlg-body"></div></dialog>
+
+<script src="data/groups.js"></script>
+<script src="data/eval.js"></script>
+<script>
+const G = window.BM.groups, E = window.BM.eval;
+const TOPIC = { transport:"getting to school", mental_health:"mental health", waste_flood:"waste and floods",
+  internet:"internet access", jobs:"jobs", local_language:"local language", other:"other" };
+const LANG = { id:"Indonesian", jv:"Javanese", su:"Sundanese", min:"Minangkabau" };
+const byId = Object.fromEntries(G.proposals.map(p => [p.id, p]));
+const saved = JSON.parse(localStorage.getItem("bm-state") || '{"names":{},"moves":{}}');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const groupOf = p => saved.moves[p.id] || p.group;
+const save = () => localStorage.setItem("bm-state", JSON.stringify(saved));
+
+function majority(gid) {
+  const counts = {};
+  G.proposals.filter(p => p.group === gid).forEach(p => counts[p.test_label] = (counts[p.test_label] || 0) + 1);
+  return Object.entries(counts).sort((a, b) => b[1] - a[1])[0][0];
+}
+
+function render() {
+  const wrong = G.proposals.filter(p => p.test_label !== "other" && majority(p.group) !== p.test_label);
+  document.getElementById("groups-meta").textContent =
+    `${G.proposals.length} sample proposals, ${G.groups_found} groups. ` +
+    `Red tags mark proposals the model put in the wrong group (${wrong.length} of ${G.proposals.length}). We show them instead of hiding them.`;
+  document.getElementById("groups").innerHTML = G.groups.map(g => {
+    const members = G.proposals.filter(p => groupOf(p) === g.id);
+    const langs = [...new Set(members.map(p => p.lang))];
+    return `<div class="group">
+      <div class="meta">${esc(g.id)} · ${members.length} proposals · ${langs.map(l => `<span class="chip ${l}">${LANG[l]}</span>`).join("")}</div>
+      <input data-g="${g.id}" placeholder="Name this group" value="${esc(saved.names[g.id] || "")}">
+      ${g.shared_words.length ? `<div class="words">Shared words: ${esc(g.shared_words.join(", "))}</div>` : `<div class="words">No shared words: these two have little in common.</div>`}
+      ${members.map(p => `<button class="prop" data-p="${p.id}"><span class="chip ${p.lang}">${p.lang.toUpperCase()}</span><span class="t">${esc(p.title)}</span>
+        ${saved.moves[p.id] ? `<span class="moved">moved by writer</span>` :
+          (p.test_label !== "other" && majority(p.group) !== p.test_label ? `<span class="wrong">wrong group</span>` : "")}</button>`).join("")}
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".group input").forEach(i => i.oninput = () => { saved.names[i.dataset.g] = i.value; save(); });
+  document.querySelectorAll(".prop").forEach(b => b.onclick = () => open(byId[b.dataset.p]));
+}
+
+function open(p) {
+  const options = G.groups.map(g => `<option value="${g.id}" ${g.id === groupOf(p) ? "selected" : ""}>${esc(saved.names[g.id] || g.id + ": " + (g.shared_words.slice(0, 3).join(", ") || "other"))}</option>`).join("");
+  document.getElementById("dlg-body").innerHTML = `
+    <span class="chip ${p.lang}">${p.language}</span><span class="meta">Test topic: ${TOPIC[p.test_label]}</span>
+    <h3>${esc(p.title)}</h3>
+    <div class="text">${esc(p.text)}</div>
+    <p style="margin:16px 0 4px"><b>Closest proposals in other languages</b></p>
+    <ul>${p.similar_in_other_languages.map(s => `<li>${esc(s.title)} <span class="meta">(${s.language}, similarity ${s.similarity})</span></li>`).join("")}</ul>
+    <p style="margin:16px 0 4px"><b>Not what you meant?</b> Move this proposal to another group.</p>
+    <div class="row"><select id="mv">${options}</select><button class="btn" id="mv-go">Move</button><button class="btn ghost" id="close">Close</button></div>`;
+  const dlg = document.getElementById("dlg");
+  dlg.showModal();
+  document.getElementById("close").onclick = () => dlg.close();
+  document.getElementById("mv-go").onclick = () => {
+    const v = document.getElementById("mv").value;
+    if (v === p.group) delete saved.moves[p.id]; else saved.moves[p.id] = v;
+    save(); dlg.close(); render();
+  };
+}
+
+function frac(s) { const [a, b] = s.split("/").map(Number); return a / b; }
+function evalTable() {
+  const best = E.results.reduce((a, b) => (a.ari > b.ari ? a : b));
+  document.getElementById("eval-meta").textContent =
+    `Three small multilingual models, tested on the same ${E.proposals} sample proposals. The demo uses the best one.`;
+  const langs = Object.keys(E.results[0].languages);
+  let html = `<tr><th>Model</th><th>Language</th><th>Right group</th><th>Match in another language</th></tr>`;
+  E.results.forEach(r => langs.forEach((l, i) => {
+    const v = r.languages[l];
+    html += `<tr class="${r === best ? "best" : ""}">${i === 0 ? `<td rowspan="${langs.length}"><b>${esc(r.model.split("/")[1])}</b>${r === best ? '<br><span class="wrong" style="margin:4px 0 0">used in demo</span>' : ""}<br><span class="meta">${r.groups_found} groups found</span></td>` : ""}
+      <td>${l}</td>
+      <td><span class="bar"><i style="width:${frac(v.grouped) * 100}%"></i></span>${v.grouped}</td>
+      <td><span class="bar"><i style="width:${frac(v.cross_language_match) * 100}%"></i></span>${v.cross_language_match}</td></tr>`;
+  }));
+  document.getElementById("eval").innerHTML = html;
+  document.getElementById("model").textContent = G.model;
+}
+render(); evalTable();
+</script>
+</body>
+</html>

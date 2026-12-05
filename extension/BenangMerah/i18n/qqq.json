@@ -1,0 +1,10 @@
+{
+	"@metadata": { "authors": [ "Bernanda Nautval Raihan" ] },
+	"benangmerah-desc": "{{desc|name=BenangMerah}}",
+	"benangmerah-title": "Heading of the box shown on proposal pages. 'Benang merah' is Indonesian for 'the common thread'.",
+	"benangmerah-group": "$1 group id, $2 number of proposals in the group, $3 number of languages.",
+	"benangmerah-words": "$1 comma-separated list of words.",
+	"benangmerah-similar": "Heading above the list of similar proposals.",
+	"benangmerah-notmeant": "Link text pointing to the talk page.",
+	"benangmerah-note": "Small print explaining how the groups are made."
+}

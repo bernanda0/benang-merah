@@ -1,0 +1,14 @@
+.benangmerah-box {
+	border: 1px solid #c8ccd1;
+	border-left: 4px solid #b32424;
+	border-radius: 4px;
+	background: #f8f9fa;
+	padding: 12px 16px;
+	margin: 0 0 16px 0;
+	max-width: 46em;
+}
+.benangmerah-box h3 { margin: 0 0 6px 0; padding: 0; font-size: 1.05em; border: 0; }
+.benangmerah-box p { margin: 4px 0; }
+.benangmerah-box ul { margin: 4px 0 4px 1.4em; }
+.benangmerah-lang { color: #54595d; font-size: 0.9em; }
+.benangmerah-note { color: #72777d; font-size: 0.85em; }

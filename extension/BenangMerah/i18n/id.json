@@ -1,0 +1,10 @@
+{
+	"@metadata": { "authors": [ "Bernanda Nautval Raihan" ] },
+	"benangmerah-desc": "Menampilkan usulan dalam bahasa lain yang meminta hal serupa.",
+	"benangmerah-title": "Benang merah",
+	"benangmerah-group": "Usulan ini masuk kelompok $1 bersama $2 usulan dalam $3 bahasa.",
+	"benangmerah-words": "Kata yang sama-sama muncul: $1",
+	"benangmerah-similar": "Usulan serupa dalam bahasa lain",
+	"benangmerah-notmeant": "Bukan itu maksudmu? Sampaikan di halaman pembicaraan.",
+	"benangmerah-note": "Dikelompokkan oleh model terbuka yang kecil. Orang yang menamai kelompoknya, dan penulis bisa mengoreksinya."
+}

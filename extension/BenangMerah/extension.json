@@ -1,0 +1,22 @@
+{
+	"name": "BenangMerah",
+	"version": "0.1.0",
+	"author": [ "Bernanda Nautval Raihan" ],
+	"url": "https://github.com/bernanda0/benang-merah",
+	"descriptionmsg": "benangmerah-desc",
+	"license-name": "GPL-2.0-or-later",
+	"type": "other",
+	"requires": { "MediaWiki": ">= 1.39.0" },
+	"AutoloadNamespaces": { "MediaWiki\\Extension\\BenangMerah\\": "includes/" },
+	"MessagesDirs": { "BenangMerah": [ "i18n" ] },
+	"HookHandlers": {
+		"main": { "class": "MediaWiki\\Extension\\BenangMerah\\Hooks", "services": [ "MainConfig", "LinkRenderer" ] }
+	},
+	"Hooks": { "BeforePageDisplay": "main" },
+	"ResourceFileModulePaths": { "localBasePath": "resources", "remoteExtPath": "BenangMerah/resources" },
+	"ResourceModules": { "ext.benangMerah.styles": { "styles": [ "ext.benangMerah.css" ] } },
+	"config": {
+		"BenangMerahDataFile": { "value": "", "description": "Path to groups.json written by pipeline/group.py" }
+	},
+	"manifest_version": 2
+}

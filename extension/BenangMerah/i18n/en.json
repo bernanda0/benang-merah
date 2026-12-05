@@ -1,0 +1,10 @@
+{
+	"@metadata": { "authors": [ "Bernanda Nautval Raihan" ] },
+	"benangmerah-desc": "Shows proposals in other languages that ask for something similar.",
+	"benangmerah-title": "The common thread",
+	"benangmerah-group": "This proposal is in group $1 with $2 {{PLURAL:$2|proposal|proposals}} in $3 {{PLURAL:$3|language|languages}}.",
+	"benangmerah-words": "Words these proposals share: $1",
+	"benangmerah-similar": "Similar proposals in other languages",
+	"benangmerah-notmeant": "Not what you meant? Tell us on the talk page.",
+	"benangmerah-note": "Grouped by a small open model. People name the groups, and writers can correct them."
+}
