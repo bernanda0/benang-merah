@@ -12,6 +12,7 @@ docker run -d --name "$NAME" -p 8080:80 \
   -v "$ROOT/extension/BenangMerah:/var/www/html/extensions/BenangMerah:ro" \
   -v "$ROOT/docs/data:/benang-merah-data:ro" \
   -v "$ROOT/data:/benang-merah-proposals:ro" \
+  -v "$ROOT/mediawiki-demo/logo.svg:/var/www/html/resources/assets/benang-merah-logo.svg:ro" \
   mediawiki:1.43 >/dev/null
 
 # Local admin account for this throwaway wiki only. The password is random and never needed:
@@ -21,7 +22,7 @@ docker exec "$NAME" sh -c "mkdir -p /var/www/data && chown www-data /var/www/dat
   php maintenance/run.php install --dbtype sqlite --dbpath /var/www/data --server http://localhost:8080 \
   --scriptpath '' --lang en --pass '$PASS' 'Benang Merah demo' admin >/dev/null && \
   chown -R www-data /var/www/data && \
-  printf '%s\n' \"wfLoadExtension( 'BenangMerah' );\" \"\\\$wgBenangMerahDataFile = '/benang-merah-data/groups.json';\" >> LocalSettings.php"
+  printf '%s\n' \"wfLoadExtension( 'BenangMerah' );\" \"\\\$wgBenangMerahDataFile = '/benang-merah-data/groups.json';\" \"\\\$wgLogos = [ 'icon' => '/resources/assets/benang-merah-logo.svg' ];\" >> LocalSettings.php"
 
 # One wiki page per proposal, written in its own language.
 docker exec "$NAME" php -r '
