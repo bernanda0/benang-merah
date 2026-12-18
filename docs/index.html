@@ -5,115 +5,113 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Benang Merah: prototype</title>
 <style>
+  /* Tokens. Radius follows hierarchy: 20 for page-level surfaces, 12 for inner blocks, 6 for labels.
+     Accents: indigo and marigold, borrowed from the Nyanting app. Red is reserved for the thread and for errors. */
   :root {
-    --cream:#fbf7ef; --paper:#fffdf8; --ink:#1d1b2e; --muted:#6b6879; --line:#ece5d6;
-    --indigo:#2d3a8c; --lavender:#e4e7f6; --marigold:#f6ae2d; --marigold-soft:#fdeccb;
-    --orange:#f26a1b; --red:#c8372d; --red-soft:#fbe3e0; --green:#2f8a5b; --green-soft:#dff3e8;
+    --cream:#fbf7ef; --paper:#fffdf8; --ink:#1d1b2e; --muted:#5f5c70; --line:#e6dfcf;
+    --indigo:#2d3a8c; --lavender:#e4e7f6; --marigold:#f6ae2d; --marigold-soft:#fdeccb; --marigold-text:#7a4d00;
+    --red:#c8372d; --red-text:#a3271e; --red-soft:#fbe3e0; --green-text:#1f6b45; --green-soft:#dff3e8; --id-soft:#eeedf3;
+    --r-lg:20px; --r-md:12px; --r-sm:6px;
     --round: ui-rounded, "SF Pro Rounded", "Nunito", "Varela Round", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
   * { box-sizing:border-box; }
   body { margin:0; font:16px/1.55 var(--round); color:var(--ink); background:var(--cream); }
-  main { max-width:1100px; margin:0 auto; padding:36px 24px 72px; }
+  main { max-width:1100px; margin:0 auto; padding:48px 24px 72px; }
+  :focus-visible { outline:3px solid var(--indigo); outline-offset:2px; }
   h1, h2, h3 { font-family:var(--round); letter-spacing:-.01em; }
-  h1 { font-size:44px; line-height:1.08; margin:14px 0 14px; font-weight:800; }
+  h1 { font-size:44px; line-height:1.08; margin:0 0 16px; font-weight:800; }
   h1 .thread-word { color:var(--red); }
   h2 { font-size:28px; margin:0 0 6px; font-weight:800; }
-  section { margin-top:64px; }
+  section { margin-top:72px; }
+  section.tight { margin-top:56px; }
   .muted { color:var(--muted); }
-  .pill { display:inline-flex; align-items:center; gap:6px; border-radius:99px; padding:5px 14px; font-weight:700; font-size:14px; }
-  .pill.marigold { background:var(--marigold); color:var(--ink); }
-  .pill.soft { background:var(--paper); border:1.5px solid var(--line); color:var(--muted); font-weight:600; }
 
   /* Hero */
-  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:36px; align-items:center; }
+  .hero { display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center; }
   .lead { font-size:19px; color:#3b3850; margin:0 0 18px; }
-  .notice { display:inline-block; background:var(--red-soft); color:var(--red); border-radius:14px; padding:8px 14px; font-size:14px; font-weight:700; }
-  .art { position:relative; background:var(--paper); border-radius:32px; padding:26px; min-height:360px; box-shadow:0 1px 0 var(--line), 0 18px 40px -24px rgba(45,58,140,.35); }
+  .notice { display:inline-block; background:var(--red-soft); color:var(--red-text); border-radius:var(--r-md); padding:8px 14px; font-size:14px; font-weight:700; }
+  .art { position:relative; background:var(--paper); border-radius:var(--r-lg); padding:26px; border:1.5px solid var(--line); }
   .art svg.wax { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
-  .bubble { position:relative; width:72%; border-radius:20px; padding:12px 16px; font-size:14px; line-height:1.4; z-index:1; }
+  .bubble { position:relative; width:72%; border-radius:var(--r-md); padding:12px 16px; font-size:15px; line-height:1.4; z-index:1; }
   .bubble b { display:block; font-size:12px; letter-spacing:.04em; text-transform:uppercase; margin-bottom:2px; }
-  .bubble.id { background:var(--red-soft); }
-  .bubble.id b { color:var(--red); }
+  .bubble.id { background:var(--id-soft); }
   .bubble.jv { background:var(--indigo); color:#fff; margin:22px 0 0 auto; }
   .bubble.jv b { color:var(--marigold); }
   .bubble.su { background:var(--marigold-soft); margin-top:22px; }
-  .bubble.su b { color:var(--orange); }
-  .art .caption { position:relative; z-index:1; margin-top:18px; display:flex; align-items:center; gap:10px; font-weight:700; }
-  .dot { width:14px; height:14px; border-radius:50%; background:var(--marigold); display:inline-block; }
+  .bubble.su b { color:var(--marigold-text); }
+  .art .caption { position:relative; z-index:1; margin-top:18px; font-weight:700; }
+  .sparkle { position:absolute; z-index:0; }
 
-  /* Steps */
-  .progress { display:flex; gap:8px; margin:18px 0 16px; }
-  .progress i { flex:1; height:10px; border-radius:99px; background:#e9e2d2; }
-  .progress i.on { background:var(--marigold); }
-  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
-  .step { background:var(--paper); border-radius:24px; padding:18px; border:1.5px solid var(--line); }
-  .step .n { width:36px; height:36px; border-radius:50%; background:var(--marigold); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:10px; }
-  .step:nth-child(2) .n { background:var(--indigo); color:#fff; }
-  .step:nth-child(3) .n { background:var(--red); color:#fff; }
-  .step:nth-child(4) .n { background:var(--orange); color:#fff; }
-  .step b { display:block; font-size:18px; margin-bottom:4px; }
-  .step span { color:var(--muted); font-size:15px; }
+  /* How it works: a numbered list, not four cards */
+  .steps { display:grid; grid-template-columns:repeat(4,1fr); gap:28px; margin:20px 0 0; padding:0; list-style:none; }
+  .steps li { border-top:3px solid var(--ink); padding-top:12px; }
+  .steps .n { font-size:15px; font-weight:800; color:var(--marigold-text); }
+  .steps b { display:block; font-size:19px; margin:2px 0 4px; }
+  .steps span { color:var(--muted); font-size:15px; }
 
   /* Groups */
   .groups { display:grid; grid-template-columns:repeat(auto-fill,minmax(320px,1fr)); gap:16px; margin-top:18px; }
-  .group { background:var(--paper); border-radius:26px; padding:18px 18px 10px; border:1.5px solid var(--line); }
+  .group { background:var(--paper); border-radius:var(--r-lg); padding:18px 18px 8px; border:1.5px solid var(--line); }
   .group .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:13px; color:var(--muted); font-weight:600; }
-  .group input { width:100%; font:inherit; font-weight:800; font-size:17px; border:2px dashed #dcd3c0; background:var(--cream); border-radius:16px; padding:8px 14px; margin:10px 0 8px; color:var(--ink); }
-  .group input:focus { outline:none; border:2px solid var(--marigold); background:#fff; }
+  .group input { width:100%; min-height:44px; font:inherit; font-weight:800; font-size:17px; border:2px dashed #d6ccb6; background:var(--cream); border-radius:var(--r-md); padding:8px 14px; margin:10px 0 8px; color:var(--ink); }
+  .group input:focus { border:2px solid var(--indigo); background:#fff; }
+  .group input::placeholder { color:var(--muted); }
   .words { font-size:14px; color:var(--muted); margin:0 2px 8px; }
-  .prop { display:flex; gap:8px; align-items:center; width:100%; text-align:left; background:none; border:0; border-top:1.5px solid #f2ecdf; padding:10px 2px; font:inherit; font-size:15px; color:inherit; cursor:pointer; }
+  .prop { display:flex; gap:8px; align-items:center; width:100%; min-height:44px; text-align:left; background:none; border:0; border-top:1.5px solid #efe8da; padding:10px 2px; font:inherit; font-size:15px; color:inherit; cursor:pointer; transition:color .15s; }
   .prop:hover .t { color:var(--indigo); text-decoration:underline; text-decoration-color:var(--marigold); text-decoration-thickness:2px; }
-  .chip { display:inline-block; flex:none; font-size:11px; font-weight:800; color:#fff; border-radius:99px; padding:2px 9px; letter-spacing:.03em; }
-  .chip.id{background:var(--red)} .chip.jv{background:var(--indigo)} .chip.su{background:var(--orange)}
-  .tag { flex:none; margin-left:auto; font-size:11px; font-weight:800; border-radius:99px; padding:2px 9px; }
-  .tag.wrong { color:var(--red); background:var(--red-soft); }
-  .tag.moved { color:var(--green); background:var(--green-soft); }
+  .chip { display:inline-block; flex:none; font-size:11px; font-weight:800; border-radius:var(--r-sm); padding:2px 7px; letter-spacing:.03em; }
+  .chip.id { background:var(--ink); color:#fff; } .chip.jv { background:var(--indigo); color:#fff; } .chip.su { background:var(--marigold); color:var(--ink); }
+  .tag { flex:none; margin-left:auto; font-size:12px; font-weight:800; border-radius:var(--r-sm); padding:2px 7px; }
+  .tag.wrong { color:var(--red-text); background:var(--red-soft); }
+  .tag.moved { color:var(--green-text); background:var(--green-soft); }
 
-  /* Model test */
+  /* Model test: comparable objects, so cards are right here */
   .models { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:18px; }
-  .model { border-radius:26px; padding:20px; background:var(--lavender); }
+  .model { border-radius:var(--r-lg); padding:20px; background:var(--lavender); }
   .model.best { background:var(--indigo); color:#fff; }
   .model h3 { margin:0; font-size:17px; word-break:break-word; }
-  .model .sub { font-size:13px; opacity:.75; margin:2px 0 14px; }
-  .model .best-tag { display:inline-block; background:var(--marigold); color:var(--ink); font-size:12px; font-weight:800; border-radius:99px; padding:2px 10px; margin-bottom:10px; }
-  .lang-row { margin:10px 0; }
-  .lang-row .lbl { display:flex; justify-content:space-between; font-size:14px; font-weight:700; }
-  .bars { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:4px; }
-  .bar { height:10px; border-radius:99px; background:rgba(29,27,46,.12); overflow:hidden; }
-  .model.best .bar { background:rgba(255,255,255,.2); }
-  .bar i { display:block; height:100%; border-radius:99px; background:var(--marigold); }
-  .bar.b i { background:var(--orange); }
-  .model.best .bar.b i { background:#fff; }
-  .key { display:flex; gap:18px; font-size:13px; color:var(--muted); margin-top:12px; flex-wrap:wrap; }
-  .key span::before { content:""; display:inline-block; width:22px; height:8px; border-radius:99px; background:var(--marigold); margin-right:6px; vertical-align:1px; }
-  .key span.b::before { background:var(--orange); }
+  .model .sub { font-size:13px; margin:2px 0 12px; color:var(--muted); }
+  .model.best .sub { color:#d5d8e8; }
+  .model .best-tag { display:inline-block; background:var(--marigold); color:var(--ink); font-size:12px; font-weight:800; border-radius:var(--r-sm); padding:2px 8px; margin-bottom:10px; }
+  .lang { margin:14px 0 4px; font-size:15px; font-weight:800; }
+  .metric { display:grid; grid-template-columns:150px 1fr 44px; gap:8px; align-items:center; font-size:13px; margin:4px 0; }
+  .metric .v { text-align:right; font-weight:700; }
+  .bar { height:8px; border-radius:4px; background:rgba(29,27,46,.12); overflow:hidden; }
+  .model.best .bar { background:rgba(255,255,255,.22); }
+  .bar i { display:block; height:100%; background:var(--indigo); }
+  .model.best .bar i { background:var(--marigold); }
 
   /* MediaWiki */
-  .browser { background:var(--paper); border-radius:26px; padding:12px; margin-top:16px; border:1.5px solid var(--line); }
+  .browser { background:var(--paper); border-radius:var(--r-lg); padding:12px; margin-top:16px; border:1.5px solid var(--line); }
   .browser .top { display:flex; gap:7px; padding:4px 8px 12px; }
-  .browser .top i { width:11px; height:11px; border-radius:50%; background:#e2d9c6; }
-  .browser .top i:first-child { background:var(--red); } .browser .top i:nth-child(2) { background:var(--marigold); } .browser .top i:nth-child(3) { background:var(--indigo); }
-  .browser img { width:100%; display:block; border-radius:16px; }
+  .browser .top i { width:11px; height:11px; border-radius:50%; background:#ddd3bf; }
+  .browser img { width:100%; display:block; border-radius:var(--r-sm); }
 
   /* Dialog */
-  dialog { border:0; border-radius:30px; padding:0; max-width:620px; width:calc(100% - 32px); background:var(--paper); color:var(--ink); box-shadow:0 30px 80px -20px rgba(29,27,46,.45); }
-  dialog::backdrop { background:rgba(29,27,46,.45); }
+  dialog { border:0; border-radius:var(--r-lg); padding:0; max-width:620px; width:calc(100% - 32px); background:var(--paper); color:var(--ink); }
+  dialog::backdrop { background:rgba(29,27,46,.5); }
   .dlg { padding:26px 28px; }
   .dlg h3 { margin:10px 0 10px; font-size:24px; }
-  .dlg .text { font-size:17px; background:var(--cream); border-radius:18px; padding:14px 16px; }
+  .dlg .text { font-size:17px; background:var(--cream); border-radius:var(--r-md); padding:14px 16px; }
   .dlg ul { padding-left:20px; }
   .dlg li { margin:4px 0; }
   .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-top:12px; }
-  .row select { font:inherit; padding:10px 14px; border-radius:99px; border:2px solid var(--line); background:#fff; max-width:100%; }
-  .btn { font:inherit; font-weight:800; background:var(--marigold); color:var(--ink); border:0; border-radius:99px; padding:10px 22px; cursor:pointer; }
+  .row select { font:inherit; min-height:44px; padding:8px 14px; border-radius:var(--r-md); border:2px solid var(--line); background:#fff; max-width:100%; }
+  .btn { font:inherit; font-weight:800; min-height:44px; background:var(--marigold); color:var(--ink); border:0; border-radius:99px; padding:10px 22px; cursor:pointer; transition:filter .15s; }
+  .btn:hover { filter:brightness(.95); }
   .btn.ghost { background:transparent; border:2px solid var(--line); }
-  footer { margin-top:64px; font-size:14px; color:var(--muted); border-top:1.5px solid var(--line); padding-top:18px; }
-  .sparkle { position:absolute; z-index:0; }
+  footer { margin-top:72px; font-size:14px; color:var(--muted); border-top:1.5px solid var(--line); padding-top:18px; }
 
   @media (max-width:860px) {
-    .hero { grid-template-columns:1fr; } .steps { grid-template-columns:1fr 1fr; } .models { grid-template-columns:1fr; }
-    h1 { font-size:34px; }
+    main { padding-top:28px; }
+    .hero { grid-template-columns:1fr; gap:28px; } h1 { font-size:34px; }
+    .steps { grid-template-columns:1fr 1fr; gap:22px; } .models { grid-template-columns:1fr; }
+    .groups { grid-template-columns:1fr; }
   }
+  @media (max-width:480px) {
+    .steps { grid-template-columns:1fr; } .bubble { width:86%; } .metric { grid-template-columns:140px 1fr 40px; }
+  }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
 </style>
 </head>
 <body>
@@ -129,24 +127,21 @@
         <path d="M70 70 C 200 70, 330 90, 300 150 S 90 190, 110 250" fill="none" stroke="#c8372d" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 10"/>
       </svg>
       <svg class="sparkle" style="right:26px;top:18px" width="26" height="26" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#f6ae2d"/></svg>
-      <svg class="sparkle" style="left:18px;bottom:64px" width="16" height="16" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#2d3a8c"/></svg>
-      <svg class="sparkle" style="right:44%;top:48%" width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#f26a1b" stroke-width="4"/></svg>
       <div class="bubble id"><b>Indonesian</b>Bus sekolah gratis dari desa ke SMA terdekat.</div>
       <div class="bubble jv"><b>Javanese</b>Bis sekolah gratis saka desa menyang SMA sing paling cedhak.</div>
       <div class="bubble su"><b>Sundanese</b>Sasak anyar jeung angkutan sakola ti désa.</div>
-      <div class="caption"><span class="dot"></span>Three languages, one ask: a safe way to get to school.</div>
+      <div class="caption">Three languages, one ask: a safe way to get to school.</div>
     </div>
   </div>
 
-  <section>
+  <section class="tight">
     <h2>How it works</h2>
-    <div class="progress"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-    <div class="steps">
-      <div class="step"><div class="n">1</div><b>Read</b><span>A small open model turns each proposal into numbers that capture its meaning, in Indonesian, Javanese or Sundanese. It runs on a normal CPU.</span></div>
-      <div class="step"><div class="n">2</div><b>Group</b><span>Proposals that ask for similar things are grouped. The number of groups is picked from the data, not set by hand.</span></div>
-      <div class="step"><div class="n">3</div><b>People name</b><span>The model doesn't name the groups. Staff and writers do. Try typing a name below.</span></div>
-      <div class="step"><div class="n">4</div><b>Writers correct</b><span>If a writer says "not what I meant", the proposal moves, and the mistake is logged per language.</span></div>
-    </div>
+    <ol class="steps">
+      <li><span class="n">01</span><b>Read</b><span>A small open model turns each proposal into numbers that capture its meaning, in Indonesian, Javanese or Sundanese. It runs on a normal CPU.</span></li>
+      <li><span class="n">02</span><b>Group</b><span>Proposals that ask for similar things are grouped. The number of groups is picked from the data, not set by hand.</span></li>
+      <li><span class="n">03</span><b>People name</b><span>The model doesn't name the groups. Staff and writers do. Try typing a name below.</span></li>
+      <li><span class="n">04</span><b>Writers correct</b><span>If a writer says "not what I meant", the proposal moves, and the mistake is logged per language.</span></li>
+    </ol>
   </section>
 
   <section>
@@ -159,8 +154,7 @@
     <h2>Testing each model, language by language</h2>
     <p class="muted" id="eval-meta"></p>
     <div class="models" id="models"></div>
-    <div class="key"><span>Right group: the proposal's group is mostly about its topic</span><span class="b">Match in another language: its closest proposal in another language is about the same topic</span></div>
-    <p class="muted" style="font-size:14px">These sample proposals are short and close in wording, so real proposals will be harder. A test set checked by native speakers is the next step.</p>
+    <p class="muted" style="font-size:15px;margin-top:14px">"Right group": the proposal's group is mostly about its topic. "Match across languages": its closest proposal in another language is about the same topic. These sample proposals are short and close in wording, so real proposals will be harder. A test set checked by native speakers is the next step.</p>
   </section>
 
   <section>
@@ -247,8 +241,9 @@ function models() {
       <h3>${esc(r.model.split("/")[1])}</h3>
       <div class="sub">${r.groups_found} groups found</div>
       ${Object.entries(r.languages).map(([l, v]) => `
-        <div class="lang-row"><div class="lbl"><span>${l}</span><span>${v.grouped} · ${v.cross_language_match}</span></div>
-          <div class="bars"><div class="bar"><i style="width:${frac(v.grouped) * 100}%"></i></div><div class="bar b"><i style="width:${frac(v.cross_language_match) * 100}%"></i></div></div></div>`).join("")}
+        <div class="lang">${l}</div>
+        <div class="metric"><span>Right group</span><div class="bar"><i style="width:${frac(v.grouped) * 100}%"></i></div><span class="v">${v.grouped}</span></div>
+        <div class="metric"><span>Match across languages</span><div class="bar"><i style="width:${frac(v.cross_language_match) * 100}%"></i></div><span class="v">${v.cross_language_match}</span></div>`).join("")}
     </div>`).join("");
   document.getElementById("model").textContent = G.model;
 }
