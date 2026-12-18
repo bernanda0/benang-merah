@@ -11,7 +11,7 @@ from sklearn.metrics import silhouette_score
 
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
-LANGS = {"id": "Indonesian", "jv": "Javanese", "su": "Sundanese", "min": "Minangkabau"}
+LANGS = {"id": "Indonesian", "jv": "Javanese", "su": "Sundanese"}
 
 # Small models that run on a CPU, so a community can host them on its own server.
 MODELS = {
@@ -21,7 +21,7 @@ MODELS = {
 }
 DEFAULT_MODEL = "mpnet"
 
-# Very common words in the four languages. They are skipped when showing the words a group shares.
+# Very common words in these languages. They are skipped when showing the words a group shares.
 STOP = set("""
 yang dan di ke dari untuk dengan karena kami kita kita saya ini itu ada tidak bisa harus setiap tiap
 para atau juga sudah lebih sangat agar oleh pada dalam jadi lalu bagi sama sekali hanya bukan punya
